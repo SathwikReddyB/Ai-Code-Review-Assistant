@@ -1,14 +1,20 @@
+import os
+from dotenv import load_dotenv
 from passlib.context import CryptContext
-from jose import jwt
 from datetime import datetime, timedelta
 from jose import JWTError, jwt
+
+load_dotenv()
 
 pwd_context = CryptContext(
     schemes=["bcrypt"],
     deprecated="auto"
 )
 
-SECRET_KEY = "your_secret_key_here"
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is not set")
+
 ALGORITHM = "HS256" 
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 

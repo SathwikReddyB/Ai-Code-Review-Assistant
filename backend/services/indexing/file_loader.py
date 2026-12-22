@@ -31,10 +31,10 @@ def load_repository_files(repo_path):
 
     for root, dirs, files in os.walk(repo_path):
 
-        dirs[:] = [
+        dirs[:] = sorted(
             d for d in dirs
             if d not in IGNORE_DIRS
-        ]
+        )
 
         files.sort(
             key=lambda x: (

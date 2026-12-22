@@ -1,18 +1,26 @@
-from transformers import pipeline
+import os
+import requests
 
-generator = pipeline(
-    "text-generation",
-    model="TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-    device_map="auto"
-)
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:7b")
+
 
 def generate_answer(prompt):
 
-    result = generator(
-        prompt,
-        max_new_tokens=120,
-        do_sample=False,
-        return_full_text=False
+    response = requests.post(
+        f"{OLLAMA_URL}/api/generate",
+        json={
+            "model": OLLAMA_MODEL,
+            "prompt": prompt,
+            "stream": False,
+            "options": {
+                "temperature": 0,
+                "num_predict": 300
+            }
+        },
+        timeout=120
     )
 
-    return result[0]["generated_text"].strip()
+    response.raise_for_status()
+
+    return response.json()["response"].strip()

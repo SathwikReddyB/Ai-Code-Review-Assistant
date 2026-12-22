@@ -5,7 +5,8 @@ def chunk_documents(documents):
 
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=500,
-        chunk_overlap=50
+        chunk_overlap=50,
+        add_start_index=True
     )
 
     chunks = []

@@ -25,13 +25,13 @@ def register(
 ):
 
     existing_user = db.query(User).filter(
-        User.email == user.email
+        (User.email == user.email) | (User.username == user.username)
     ).first()
 
     if existing_user:
         raise HTTPException(
             status_code=400,
-            detail="Email already exists"
+            detail="Email or username already exists"
         )
 
     new_user = User(

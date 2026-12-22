@@ -12,6 +12,8 @@ from routes.auth import get_current_user
 
 from services.chat.repo_chat import ask_repository
 
+from fastapi import APIRouter, Depends, HTTPException
+
 router = APIRouter()
 
 @router.post("/")
@@ -25,6 +27,12 @@ def chat_with_repo(
         Repository.id == request.repo_id,
         Repository.user_id == current_user.id
     ).first()
+
+    if not repo:
+        raise HTTPException(status_code=404, detail="Repository not found")
+
+    if repo.status != "INDEXED":
+        raise HTTPException(status_code=400, detail="Repository is not indexed yet")
 
     answer = ask_repository(
         repo.repo_name,

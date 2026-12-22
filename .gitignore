@@ -2,3 +2,7 @@ venv/
 .venv/
 __pycache__/
 .env
+.DS_Store
+backend/cloned_repos/
+backend/vector_store/
+test.db

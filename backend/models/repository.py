@@ -27,4 +27,4 @@ class Repository(Base):
     )
 
 
-indexed = Column(Boolean, default=False)
+    indexed = Column(Boolean, default=False)

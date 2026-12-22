@@ -10,8 +10,13 @@ from fastapi import HTTPException
 
 import os
 import git
+import re
 
 from services.indexing.index_repository import index_repository
+
+GITHUB_URL_PATTERN = re.compile(
+    r"^https://github\.com/[\w.-]+/[\w.-]+?(\.git)?/?$"
+)
 
 router = APIRouter()
 
@@ -22,7 +27,11 @@ def add_github_repository(
     db: Session = Depends(get_db),
     current_user = Depends(get_current_user)
 ):
-
+    if not GITHUB_URL_PATTERN.match(repo.github_url.strip()):
+        raise HTTPException(
+            status_code=400,
+            detail="Only https://github.com/<owner>/<repo> URLs are allowed"
+        )
     repo_name = repo.github_url.rstrip("/").split("/")[-1]
 
     new_repo = Repository(

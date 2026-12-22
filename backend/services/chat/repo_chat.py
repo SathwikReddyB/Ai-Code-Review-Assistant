@@ -41,8 +41,11 @@ def retrieve_context(repo_id, question):
 
         if 0 <= idx < len(chunks):
 
+            chunk = chunks[idx]
+            path = chunk.metadata.get("path", "unknown")
+
             context_parts.append(
-                chunks[idx].page_content
+                f"File: {path}\n{chunk.page_content}"
             )
 
     context = "\n\n".join(context_parts)

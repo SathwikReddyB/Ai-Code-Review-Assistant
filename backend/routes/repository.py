@@ -104,6 +104,9 @@ def clone_repository(
     clone_path = f"cloned_repos/{repo.id}"
 
     if os.path.exists(clone_path):
+        repo.upload_path = clone_path
+        repo.status = "READY"
+        db.commit()
         return {
             "message": "Repository already cloned",
             "path": clone_path
@@ -141,6 +144,12 @@ def index_repo(
         raise HTTPException(
             status_code=404,
             detail="Repository not found"
+        )
+
+    if not repo.upload_path:
+        raise HTTPException(
+            status_code=400,
+            detail="Repository must be cloned before indexing"
         )
 
     count = index_repository(

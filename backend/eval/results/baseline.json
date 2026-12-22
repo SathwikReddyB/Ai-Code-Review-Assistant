@@ -1,0 +1,894 @@
+{
+  "label": "baseline",
+  "config": {
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "embedding": "all-MiniLM-L6-v2",
+    "index": "IndexFlatL2",
+    "top_k": 5,
+    "max_chunks": 1000,
+    "chunks_total": 1583,
+    "chunks_indexed": 1000
+  },
+  "metrics": {
+    "n_questions": 79,
+    "ceiling_covered": 0.987,
+    "hit@1": 0.494,
+    "hit@3": 0.709,
+    "hit@5": 0.772,
+    "mrr": 0.605,
+    "avg_query_ms": 25.1
+  },
+  "per_question": [
+    {
+      "id": "q001",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:363-370",
+        "src/flask/blueprints.py:55-62",
+        "src/flask/helpers.py:460-465",
+        "src/flask/blueprints.py:64-80",
+        "src/flask/app.py:372-388"
+      ]
+    },
+    {
+      "id": "q002",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:390-399",
+        "src/flask/blueprints.py:82-91",
+        "src/flask/sansio/scaffold.py:223-231",
+        "src/flask/app.py:174-180",
+        "src/flask/sansio/app.py:126-132"
+      ]
+    },
+    {
+      "id": "q003",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:445-450",
+        "src/flask/sansio/app.py:508-512",
+        "src/flask/app.py:195-201",
+        "src/flask/sansio/app.py:147-153",
+        "src/flask/app.py:189-195"
+      ]
+    },
+    {
+      "id": "q004",
+      "rank": null,
+      "top": [
+        "src/flask/sansio/app.py:819-825",
+        "src/flask/sansio/app.py:463-475",
+        "src/flask/sansio/app.py:783-784",
+        "src/flask/sansio/blueprints.py:565-566",
+        "src/flask/sansio/scaffold.py:56-62"
+      ]
+    },
+    {
+      "id": "q005",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:507-515",
+        "src/flask/app.py:517-523",
+        "src/flask/app.py:536-543",
+        "src/flask/sansio/app.py:405-409",
+        "src/flask/app.py:1227-1233"
+      ]
+    },
+    {
+      "id": "q006",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:576-588",
+        "src/flask/app.py:564-574",
+        "src/flask/debughelpers.py:57-63",
+        "src/flask/app.py:869-878",
+        "src/flask/debughelpers.py:46-55"
+      ]
+    },
+    {
+      "id": "q007",
+      "rank": null,
+      "top": [
+        "src/flask/ctx.py:281-288",
+        "src/flask/wrappers.py:18-24",
+        "src/flask/ctx.py:300-313",
+        "src/flask/app.py:108-112",
+        "src/flask/app.py:127-132"
+      ]
+    },
+    {
+      "id": "q008",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:634-649",
+        "src/flask/app.py:677-684",
+        "src/flask/cli.py:301-303",
+        "src/flask/app.py:155-167",
+        "src/flask/sansio/app.py:107-119"
+      ]
+    },
+    {
+      "id": "q009",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:766-768",
+        "src/flask/testing.py:115-123",
+        "src/flask/app.py:770-775",
+        "src/flask/app.py:800-811",
+        "examples/tutorial/tests/test_factory.py:1-12"
+      ]
+    },
+    {
+      "id": "q010",
+      "rank": 4,
+      "top": [
+        "src/flask/sansio/app.py:900-907",
+        "src/flask/sansio/scaffold.py:110-117",
+        "src/flask/app.py:880-888",
+        "src/flask/app.py:836-846",
+        "src/flask/sansio/app.py:869-877"
+      ]
+    },
+    {
+      "id": "q011",
+      "rank": 4,
+      "top": [
+        "src/flask/app.py:836-846",
+        "src/flask/app.py:928-935",
+        "src/flask/sansio/app.py:900-907",
+        "src/flask/app.py:880-888",
+        "src/flask/helpers.py:285-292"
+      ]
+    },
+    {
+      "id": "q012",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:928-935",
+        "src/flask/app.py:836-846",
+        "src/flask/app.py:1067-1074",
+        "src/flask/app.py:911-921",
+        "src/flask/sansio/blueprints.py:655-665"
+      ]
+    },
+    {
+      "id": "q013",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:973-981",
+        "src/flask/sansio/app.py:900-907",
+        "src/flask/app.py:923-926",
+        "src/flask/app.py:880-888",
+        "src/flask/sansio/scaffold.py:110-117"
+      ]
+    },
+    {
+      "id": "q014",
+      "rank": null,
+      "top": [
+        "src/flask/app.py:108-112",
+        "examples/javascript/js_example/__init__.py:1-5",
+        "src/flask/sansio/app.py:57-64",
+        "src/flask/helpers.py:200-213",
+        "src/flask/wrappers.py:18-24"
+      ]
+    },
+    {
+      "id": "q015",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:1023-1030",
+        "src/flask/ctx.py:118-126",
+        "src/flask/wrappers.py:18-24",
+        "src/flask/app.py:1056-1065",
+        "src/flask/app.py:127-132"
+      ]
+    },
+    {
+      "id": "q016",
+      "rank": 3,
+      "top": [
+        "src/flask/helpers.py:151-158",
+        "src/flask/ctx.py:118-126",
+        "src/flask/app.py:1056-1065",
+        "src/flask/wrappers.py:18-24",
+        "src/flask/app.py:1023-1030"
+      ]
+    },
+    {
+      "id": "q017",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:1092-1099",
+        "src/flask/app.py:1009-1018",
+        "src/flask/sansio/scaffold.py:430-437",
+        "src/flask/sansio/app.py:639-649",
+        "src/flask/cli.py:686-686"
+      ]
+    },
+    {
+      "id": "q018",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:1101-1111",
+        "src/flask/app.py:1113-1127",
+        "src/flask/app.py:1127-1132",
+        "src/flask/app.py:1383-1390",
+        "src/flask/app.py:1436-1444"
+      ]
+    },
+    {
+      "id": "q019",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:1183-1190",
+        "src/flask/helpers.py:215-222",
+        "src/flask/app.py:1161-1165",
+        "src/flask/sansio/blueprints.py:110-122",
+        "src/flask/sansio/blueprints.py:151-158"
+      ]
+    },
+    {
+      "id": "q020",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:1271-1281",
+        "src/flask/app.py:993-997",
+        "src/flask/views.py:138-150",
+        "src/flask/app.py:1383-1390",
+        "src/flask/app.py:1373-1382"
+      ]
+    },
+    {
+      "id": "q021",
+      "rank": 2,
+      "top": [
+        "src/flask/app.py:1056-1065",
+        "src/flask/app.py:1407-1413",
+        "src/flask/ctx.py:118-126",
+        "src/flask/app.py:993-997",
+        "src/flask/views.py:179-188"
+      ]
+    },
+    {
+      "id": "q022",
+      "rank": null,
+      "top": [
+        "src/flask/sessions.py:124-132",
+        "src/flask/sessions.py:263-273",
+        "src/flask/app.py:1056-1065",
+        "src/flask/sessions.py:242-251",
+        "src/flask/sessions.py:46-54"
+      ]
+    },
+    {
+      "id": "q023",
+      "rank": 3,
+      "top": [
+        "src/flask/ctx.py:275-279",
+        "src/flask/app.py:1056-1065",
+        "src/flask/app.py:1478-1484",
+        "src/flask/sansio/app.py:355-361",
+        "src/flask/app.py:1466-1476"
+      ]
+    },
+    {
+      "id": "q024",
+      "rank": null,
+      "top": [
+        "src/flask/sansio/app.py:827-836",
+        "src/flask/sansio/app.py:838-845",
+        "src/flask/ctx.py:453-460",
+        "src/flask/sansio/app.py:355-361",
+        "src/flask/sansio/app.py:847-856"
+      ]
+    },
+    {
+      "id": "q025",
+      "rank": 2,
+      "top": [
+        "src/flask/app.py:1562-1566",
+        "src/flask/app.py:1648-1660",
+        "src/flask/app.py:108-112",
+        "src/flask/ctx.py:260-265",
+        "src/flask/app.py:1542-1551"
+      ]
+    },
+    {
+      "id": "q026",
+      "rank": 1,
+      "top": [
+        "src/flask/app.py:1578-1585",
+        "src/flask/app.py:1568-1576",
+        "src/flask/app.py:1562-1566",
+        "src/flask/ctx.py:343-353",
+        "src/flask/testing.py:188-197"
+      ]
+    },
+    {
+      "id": "q027",
+      "rank": null,
+      "top": [
+        "src/flask/app.py:121-127",
+        "src/flask/sansio/app.py:73-79",
+        "src/flask/cli.py:241-251",
+        "src/flask/app.py:127-132",
+        "src/flask/sansio/app.py:79-84"
+      ]
+    },
+    {
+      "id": "q028",
+      "rank": null,
+      "top": [
+        "src/flask/ctx.py:260-265",
+        "src/flask/sansio/app.py:377-386",
+        "src/flask/sansio/app.py:827-836",
+        "src/flask/cli.py:458-465",
+        "src/flask/cli.py:377-386"
+      ]
+    },
+    {
+      "id": "q029",
+      "rank": 1,
+      "top": [
+        "src/flask/cli.py:200-213",
+        "src/flask/app.py:114-119",
+        "src/flask/sansio/app.py:66-71",
+        "src/flask/helpers.py:587-597",
+        "src/flask/config.py:185-192"
+      ]
+    },
+    {
+      "id": "q030",
+      "rank": 2,
+      "top": [
+        "src/flask/cli.py:305-316",
+        "src/flask/cli.py:333-345",
+        "src/flask/cli.py:322-331",
+        "src/flask/cli.py:293-299",
+        "src/flask/cli.py:479-490"
+      ]
+    },
+    {
+      "id": "q031",
+      "rank": 1,
+      "top": [
+        "src/flask/cli.py:388-398",
+        "src/flask/cli.py:377-386",
+        "src/flask/cli.py:628-634",
+        "src/flask/ctx.py:260-265",
+        "src/flask/sansio/app.py:827-836"
+      ]
+    },
+    {
+      "id": "q032",
+      "rank": 1,
+      "top": [
+        "src/flask/cli.py:708-717",
+        "src/flask/cli.py:698-706",
+        "src/flask/cli.py:558-561",
+        "src/flask/cli.py:515-525",
+        "src/flask/app.py:692-698"
+      ]
+    },
+    {
+      "id": "q033",
+      "rank": null,
+      "top": [
+        "src/flask/app.py:700-709",
+        "src/flask/app.py:710-714",
+        "src/flask/app.py:127-132",
+        "src/flask/sansio/app.py:79-84",
+        "src/flask/sansio/app.py:550-557"
+      ]
+    },
+    {
+      "id": "q034",
+      "rank": 1,
+      "top": [
+        "src/flask/cli.py:995-1003",
+        "src/flask/app.py:1542-1551",
+        "src/flask/app.py:127-132",
+        "src/flask/sansio/app.py:79-84",
+        "src/flask/app.py:710-714"
+      ]
+    },
+    {
+      "id": "q035",
+      "rank": 1,
+      "top": [
+        "src/flask/cli.py:1047-1059",
+        "src/flask/cli.py:1059-1062",
+        "src/flask/app.py:1161-1165",
+        "src/flask/app.py:127-132",
+        "src/flask/sansio/app.py:79-84"
+      ]
+    },
+    {
+      "id": "q036",
+      "rank": 2,
+      "top": [
+        "src/flask/cli.py:835-846",
+        "src/flask/cli.py:773-786",
+        "src/flask/cli.py:822-833",
+        "src/flask/cli.py:808-820",
+        "src/flask/cli.py:791-801"
+      ]
+    },
+    {
+      "id": "q037",
+      "rank": 2,
+      "top": [
+        "src/flask/config.py:75-86",
+        "src/flask/config.py:107-107",
+        "src/flask/app.py:195-201",
+        "src/flask/sansio/app.py:147-153",
+        "src/flask/sansio/app.py:314-317"
+      ]
+    },
+    {
+      "id": "q038",
+      "rank": 1,
+      "top": [
+        "src/flask/config.py:126-134",
+        "src/flask/sansio/app.py:185-194",
+        "src/flask/config.py:86-92",
+        "src/flask/cli.py:698-706",
+        "src/flask/cli.py:558-561"
+      ]
+    },
+    {
+      "id": "q039",
+      "rank": null,
+      "top": [
+        "src/flask/config.py:107-107",
+        "src/flask/app.py:195-201",
+        "src/flask/sansio/app.py:147-153",
+        "src/flask/sansio/app.py:314-317",
+        "src/flask/sansio/scaffold.py:63-65"
+      ]
+    },
+    {
+      "id": "q040",
+      "rank": 1,
+      "top": [
+        "src/flask/config.py:230-238",
+        "src/flask/sansio/app.py:314-317",
+        "src/flask/config.py:39-53",
+        "src/flask/config.py:75-86",
+        "src/flask/config.py:55-63"
+      ]
+    },
+    {
+      "id": "q041",
+      "rank": 1,
+      "top": [
+        "src/flask/config.py:267-273",
+        "src/flask/config.py:75-86",
+        "src/flask/config.py:143-152",
+        "src/flask/config.py:256-267",
+        "src/flask/config.py:230-238"
+      ]
+    },
+    {
+      "id": "q042",
+      "rank": 1,
+      "top": [
+        "src/flask/config.py:323-327",
+        "src/flask/sansio/app.py:314-317",
+        "src/flask/config.py:342-349",
+        "src/flask/config.py:39-53",
+        "src/flask/sansio/scaffold.py:196-200"
+      ]
+    },
+    {
+      "id": "q043",
+      "rank": 3,
+      "top": [
+        "src/flask/app.py:1407-1413",
+        "src/flask/sansio/scaffold.py:457-469",
+        "src/flask/ctx.py:118-126",
+        "src/flask/app.py:1056-1065",
+        "src/flask/app.py:1045-1054"
+      ]
+    },
+    {
+      "id": "q044",
+      "rank": 1,
+      "top": [
+        "src/flask/ctx.py:154-163",
+        "src/flask/ctx.py:165-168",
+        "src/flask/app.py:1578-1585",
+        "src/flask/ctx.py:201-214",
+        "src/flask/testing.py:242-253"
+      ]
+    },
+    {
+      "id": "q045",
+      "rank": 2,
+      "top": [
+        "src/flask/app.py:1578-1585",
+        "src/flask/ctx.py:230-244",
+        "src/flask/ctx.py:370-379",
+        "src/flask/ctx.py:201-214",
+        "src/flask/ctx.py:343-353"
+      ]
+    },
+    {
+      "id": "q046",
+      "rank": 1,
+      "top": [
+        "src/flask/ctx.py:424-434",
+        "src/flask/ctx.py:260-265",
+        "src/flask/cli.py:628-634",
+        "src/flask/app.py:1542-1551",
+        "src/flask/sansio/app.py:827-836"
+      ]
+    },
+    {
+      "id": "q047",
+      "rank": 5,
+      "top": [
+        "src/flask/sansio/app.py:827-836",
+        "src/flask/app.py:1509-1516",
+        "src/flask/ctx.py:275-279",
+        "src/flask/sansio/app.py:838-845",
+        "src/flask/ctx.py:446-451"
+      ]
+    },
+    {
+      "id": "q048",
+      "rank": null,
+      "top": [
+        "src/flask/app.py:869-878",
+        "src/flask/debughelpers.py:57-63",
+        "src/flask/app.py:576-588",
+        "src/flask/sansio/app.py:900-907",
+        "src/flask/app.py:564-574"
+      ]
+    },
+    {
+      "id": "q049",
+      "rank": 2,
+      "top": [
+        "src/flask/ctx.py:260-265",
+        "src/flask/ctx.py:355-368",
+        "src/flask/ctx.py:34-51",
+        "src/flask/app.py:1542-1551",
+        "src/flask/ctx.py:154-163"
+      ]
+    },
+    {
+      "id": "q050",
+      "rank": 1,
+      "top": [
+        "src/flask/helpers.py:63-71",
+        "src/flask/helpers.py:85-101",
+        "src/flask/wrappers.py:66-67",
+        "src/flask/templating.py:178-187",
+        "src/flask/helpers.py:101-118"
+      ]
+    },
+    {
+      "id": "q051",
+      "rank": 3,
+      "top": [
+        "src/flask/helpers.py:369-372",
+        "src/flask/helpers.py:360-367",
+        "src/flask/helpers.py:334-342",
+        "src/flask/helpers.py:326-332",
+        "src/flask/helpers.py:374-385"
+      ]
+    },
+    {
+      "id": "q052",
+      "rank": 1,
+      "top": [
+        "src/flask/helpers.py:369-372",
+        "src/flask/helpers.py:360-367",
+        "src/flask/helpers.py:326-332",
+        "src/flask/helpers.py:350-357",
+        "src/flask/helpers.py:374-385"
+      ]
+    },
+    {
+      "id": "q053",
+      "rank": 1,
+      "top": [
+        "src/flask/helpers.py:417-427",
+        "src/flask/helpers.py:446-452",
+        "src/flask/helpers.py:453-459",
+        "src/flask/helpers.py:517-524",
+        "src/flask/helpers.py:503-515"
+      ]
+    },
+    {
+      "id": "q054",
+      "rank": 2,
+      "top": [
+        "src/flask/helpers.py:435-438",
+        "src/flask/helpers.py:543-556",
+        "src/flask/helpers.py:417-427",
+        "src/flask/helpers.py:446-452",
+        "src/flask/helpers.py:558-564"
+      ]
+    },
+    {
+      "id": "q055",
+      "rank": 1,
+      "top": [
+        "src/flask/helpers.py:587-597",
+        "src/flask/app.py:121-127",
+        "src/flask/sansio/app.py:73-79",
+        "src/flask/cli.py:213-232",
+        "src/flask/cli.py:241-251"
+      ]
+    },
+    {
+      "id": "q056",
+      "rank": null,
+      "top": [
+        "src/flask/sansio/app.py:900-907",
+        "src/flask/app.py:857-867",
+        "src/flask/app.py:564-574",
+        "src/flask/app.py:880-888",
+        "src/flask/wrappers.py:45-53"
+      ]
+    },
+    {
+      "id": "q057",
+      "rank": 1,
+      "top": [
+        "src/flask/json/__init__.py:135-145",
+        "src/flask/json/provider.py:87-98",
+        "src/flask/app.py:1271-1281",
+        "src/flask/app.py:1348-1354",
+        "src/flask/app.py:993-997"
+      ]
+    },
+    {
+      "id": "q058",
+      "rank": 5,
+      "top": [
+        "src/flask/app.py:1283-1291",
+        "src/flask/json/tag.py:1-14",
+        "src/flask/app.py:1312-1325",
+        "src/flask/json/provider.py:62-73",
+        "src/flask/json/__init__.py:147-155"
+      ]
+    },
+    {
+      "id": "q059",
+      "rank": 1,
+      "top": [
+        "src/flask/json/tag.py:253-262",
+        "src/flask/json/tag.py:41-61",
+        "src/flask/json/tag.py:1-14",
+        "src/flask/json/tag.py:264-270",
+        "src/flask/json/tag.py:234-251"
+      ]
+    },
+    {
+      "id": "q060",
+      "rank": null,
+      "top": [
+        "src/flask/json/tag.py:1-14",
+        "src/flask/sansio/app.py:327-334",
+        "src/flask/sansio/app.py:228-238",
+        "src/flask/json/provider.py:115-126",
+        "src/flask/sessions.py:298-301"
+      ]
+    },
+    {
+      "id": "q061",
+      "rank": 3,
+      "top": [
+        "src/flask/sessions.py:57-64",
+        "src/flask/sessions.py:66-71",
+        "src/flask/sessions.py:289-297",
+        "src/flask/sessions.py:100-105",
+        "src/flask/sessions.py:323-333"
+      ]
+    },
+    {
+      "id": "q062",
+      "rank": 1,
+      "top": [
+        "src/flask/sessions.py:233-240",
+        "src/flask/sessions.py:367-370",
+        "src/flask/sessions.py:348-350",
+        "src/flask/sessions.py:46-54",
+        "src/flask/sessions.py:57-64"
+      ]
+    },
+    {
+      "id": "q063",
+      "rank": null,
+      "top": [
+        "src/flask/sessions.py:115-122",
+        "src/flask/sansio/app.py:208-214",
+        "src/flask/sessions.py:57-64",
+        "src/flask/sessions.py:89-97",
+        "src/flask/sansio/app.py:216-224"
+      ]
+    },
+    {
+      "id": "q064",
+      "rank": 1,
+      "top": [
+        "src/flask/templating.py:108-120",
+        "src/flask/templating.py:42-55",
+        "src/flask/templating.py:98-106",
+        "src/flask/sansio/app.py:521-528",
+        "src/flask/debughelpers.py:1-14"
+      ]
+    },
+    {
+      "id": "q065",
+      "rank": 2,
+      "top": [
+        "src/flask/sansio/blueprints.py:643-653",
+        "src/flask/templating.py:136-140",
+        "src/flask/app.py:602-612",
+        "src/flask/app.py:614-620",
+        "src/flask/templating.py:151-160"
+      ]
+    },
+    {
+      "id": "q066",
+      "rank": 2,
+      "top": [
+        "src/flask/templating.py:200-206",
+        "src/flask/templating.py:178-187",
+        "src/flask/templating.py:163-176",
+        "src/flask/__init__.py:35-39",
+        "src/flask/templating.py:136-140"
+      ]
+    },
+    {
+      "id": "q067",
+      "rank": 2,
+      "top": [
+        "src/flask/app.py:1578-1585",
+        "src/flask/testing.py:135-147",
+        "src/flask/ctx.py:275-279",
+        "examples/tutorial/tests/test_auth.py:47-52",
+        "src/flask/ctx.py:436-444"
+      ]
+    },
+    {
+      "id": "q068",
+      "rank": 1,
+      "top": [
+        "src/flask/testing.py:271-280",
+        "src/flask/testing.py:282-293",
+        "src/flask/app.py:824-834",
+        "src/flask/app.py:334-342",
+        "src/flask/cli.py:634-640"
+      ]
+    },
+    {
+      "id": "q069",
+      "rank": 1,
+      "top": [
+        "src/flask/views.py:85-90",
+        "src/flask/views.py:30-42",
+        "src/flask/views.py:16-28",
+        "src/flask/views.py:124-132",
+        "src/flask/views.py:78-83"
+      ]
+    },
+    {
+      "id": "q070",
+      "rank": 1,
+      "top": [
+        "src/flask/views.py:138-150",
+        "src/flask/views.py:92-99",
+        "src/flask/views.py:78-83",
+        "src/flask/views.py:30-42",
+        "src/flask/views.py:16-28"
+      ]
+    },
+    {
+      "id": "q071",
+      "rank": null,
+      "top": [
+        "src/flask/wrappers.py:69-75",
+        "src/flask/wrappers.py:59-65",
+        "src/flask/wrappers.py:99-108",
+        "src/flask/wrappers.py:92-97",
+        "src/flask/wrappers.py:126-135"
+      ]
+    },
+    {
+      "id": "q072",
+      "rank": null,
+      "top": [
+        "src/flask/cli.py:1059-1062",
+        "src/flask/ctx.py:405-413",
+        "src/flask/sansio/scaffold.py:343-355",
+        "src/flask/sansio/scaffold.py:355-366",
+        "src/flask/sansio/scaffold.py:388-401"
+      ]
+    },
+    {
+      "id": "q073",
+      "rank": null,
+      "top": [
+        "src/flask/sansio/blueprints.py:151-158",
+        "src/flask/sansio/blueprints.py:110-122",
+        "src/flask/sansio/blueprints.py:261-271",
+        "src/flask/sansio/blueprints.py:68-77",
+        "src/flask/sansio/blueprints.py:143-150"
+      ]
+    },
+    {
+      "id": "q074",
+      "rank": 1,
+      "top": [
+        "src/flask/sansio/app.py:894-898",
+        "src/flask/app.py:836-846",
+        "src/flask/app.py:899-912",
+        "src/flask/app.py:928-935",
+        "src/flask/helpers.py:285-292"
+      ]
+    },
+    {
+      "id": "q075",
+      "rank": 2,
+      "top": [
+        "src/flask/app.py:869-878",
+        "src/flask/sansio/app.py:990-993",
+        "src/flask/app.py:1056-1065",
+        "src/flask/sansio/scaffold.py:110-117",
+        "src/flask/app.py:937-944"
+      ]
+    },
+    {
+      "id": "q076",
+      "rank": 1,
+      "top": [
+        "src/flask/sansio/app.py:961-968",
+        "src/flask/sansio/blueprints.py:151-158",
+        "src/flask/sansio/blueprints.py:684-692",
+        "src/flask/app.py:1183-1190",
+        "src/flask/helpers.py:215-222"
+      ]
+    },
+    {
+      "id": "q077",
+      "rank": 5,
+      "top": [
+        "src/flask/views.py:30-42",
+        "src/flask/sansio/scaffold.py:401-410",
+        "src/flask/sansio/scaffold.py:430-437",
+        "src/flask/sansio/scaffold.py:457-469",
+        "src/flask/sansio/scaffold.py:355-366"
+      ]
+    },
+    {
+      "id": "q078",
+      "rank": null,
+      "top": [
+        "src/flask/sansio/app.py:869-877",
+        "src/flask/helpers.py:651-663",
+        "src/flask/sansio/app.py:1009-1014",
+        "src/flask/sansio/scaffold.py:117-126",
+        "src/flask/sansio/scaffold.py:110-117"
+      ]
+    },
+    {
+      "id": "q079",
+      "rank": null,
+      "top": [
+        "src/flask/sansio/blueprints.py:151-158",
+        "src/flask/sansio/blueprints.py:68-77",
+        "src/flask/sansio/blueprints.py:143-150",
+        "src/flask/sansio/blueprints.py:58-66",
+        "src/flask/sansio/blueprints.py:158-162"
+      ]
+    }
+  ]
+}

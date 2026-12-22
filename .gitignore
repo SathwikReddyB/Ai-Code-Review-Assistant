@@ -6,3 +6,5 @@ __pycache__/
 backend/cloned_repos/
 backend/vector_store/
 test.db
+.env.bak
+backend/eval/flask_src/

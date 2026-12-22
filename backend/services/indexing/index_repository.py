@@ -2,6 +2,7 @@ from services.indexing.file_loader import load_repository_files
 from services.indexing.chunker import chunk_documents
 from services.indexing.embeddings import create_embeddings
 from services.indexing.faiss_store import create_faiss_index, save_index
+from services.indexing.chunker import embedding_text
 
 import pickle
 import os
@@ -25,7 +26,7 @@ def index_repository(repo_path, repo_id):
         )
 
     texts = [
-        chunk.page_content
+        embedding_text(chunk)
         for chunk in chunks[:1000]
     ]
 

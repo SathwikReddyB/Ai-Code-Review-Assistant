@@ -21,3 +21,6 @@ def chunk_documents(documents):
         chunks.extend(split_docs)
 
     return chunks
+
+def embedding_text(chunk):
+    return chunk.page_content

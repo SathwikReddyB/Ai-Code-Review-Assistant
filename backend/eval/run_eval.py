@@ -12,6 +12,7 @@ from services.indexing.file_loader import load_repository_files
 from services.indexing.chunker import chunk_documents
 from services.indexing.embeddings import create_embeddings, create_query_embedding
 from services.indexing.faiss_store import create_faiss_index
+from services.indexing.chunker import chunk_documents, embedding_text
 
 FLASK_URL = "https://github.com/pallets/flask"
 FLASK_SHA = "49943b5a94413a530761350f04e896f76e8d620e"
@@ -60,7 +61,7 @@ def main(label):
     chunks = all_chunks[:MAX_CHUNKS]
     spans = [chunk_span(c, contents) for c in chunks]
 
-    vectors = create_embeddings([c.page_content for c in chunks])
+    vectors = create_embeddings([embedding_text(c) for c in chunks])
     index = create_faiss_index(vectors)
 
     questions = [json.loads(l) for l in open(QUESTIONS) if l.strip()]

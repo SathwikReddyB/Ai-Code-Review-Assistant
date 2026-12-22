@@ -39,7 +39,7 @@ def retrieve_context(repo_name, question):
 
     for idx in results:
 
-        if idx < len(chunks):
+        if 0 <= idx < len(chunks):
 
             context_parts.append(
                 chunks[idx].page_content

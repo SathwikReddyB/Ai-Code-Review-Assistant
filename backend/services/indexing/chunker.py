@@ -23,4 +23,4 @@ def chunk_documents(documents):
     return chunks
 
 def embedding_text(chunk):
-    return chunk.page_content
+     return f"File: {chunk.metadata['path']}\n{chunk.page_content}"

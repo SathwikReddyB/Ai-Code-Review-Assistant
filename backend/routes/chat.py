@@ -31,7 +31,7 @@ def chat_with_repo(
     if not repo:
         raise HTTPException(status_code=404, detail="Repository not found")
 
-    if repo.status != "INDEXED":
+    if not repo.indexed:
         raise HTTPException(status_code=400, detail="Repository is not indexed yet")
 
     answer = ask_repository(

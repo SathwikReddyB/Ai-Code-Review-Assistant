@@ -114,7 +114,8 @@ def clone_repository(
 
     if os.path.exists(clone_path):
         repo.upload_path = clone_path
-        repo.status = "READY"
+        if not repo.indexed:
+            repo.status = "READY"
         db.commit()
         return {
             "message": "Repository already cloned",
@@ -127,7 +128,8 @@ def clone_repository(
     )
 
     repo.upload_path = clone_path
-    repo.status = "READY"
+    if not repo.indexed:
+        repo.status = "READY"
 
     db.commit()
 

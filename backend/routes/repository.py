@@ -101,7 +101,7 @@ def clone_repository(
             detail="No GitHub URL available"
         )
 
-    clone_path = f"cloned_repos/{repo.repo_name}"
+    clone_path = f"cloned_repos/{repo.id}"
 
     if os.path.exists(clone_path):
         return {
@@ -145,7 +145,7 @@ def index_repo(
 
     count = index_repository(
         repo.upload_path,
-        repo.repo_name
+        repo.id
     )
 
     repo.indexed = True

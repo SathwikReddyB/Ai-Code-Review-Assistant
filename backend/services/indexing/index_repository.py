@@ -4,16 +4,19 @@ from services.indexing.embeddings import create_embeddings
 from services.indexing.faiss_store import create_faiss_index, save_index
 
 import pickle
+import os
 
 
-def index_repository(repo_path, repo_name):
+def index_repository(repo_path, repo_id):
+
+    os.makedirs("vector_store", exist_ok=True)
 
     docs = load_repository_files(repo_path)
 
     chunks = chunk_documents(docs)
 
     with open(
-        f"vector_store/{repo_name}_chunks.pkl",
+        f"vector_store/{repo_id}_chunks.pkl",
         "wb"
     ) as f:
         pickle.dump(
@@ -32,7 +35,7 @@ def index_repository(repo_path, repo_name):
 
     save_index(
         index,
-        f"vector_store/{repo_name}.index"
+        f"vector_store/{repo_id}.index"
     )
 
     return len(texts)

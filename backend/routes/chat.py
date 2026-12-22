@@ -35,7 +35,7 @@ def chat_with_repo(
         raise HTTPException(status_code=400, detail="Repository is not indexed yet")
 
     answer = ask_repository(
-        repo.repo_name,
+        repo.id,
         request.question
     )
 

@@ -12,14 +12,14 @@ from services.indexing.faiss_store import (
 from services.chat.openai_service import generate_answer
 
 
-def retrieve_context(repo_name, question):
+def retrieve_context(repo_id, question):
 
     index = load_index(
-        f"vector_store/{repo_name}.index"
+        f"vector_store/{repo_id}.index"
     )
 
     with open(
-        f"vector_store/{repo_name}_chunks.pkl",
+        f"vector_store/{repo_id}_chunks.pkl",
         "rb"
     ) as f:
         chunks = pickle.load(f)
@@ -51,10 +51,10 @@ def retrieve_context(repo_name, question):
     return context[:2500]
 
 
-def ask_repository(repo_name, question):
+def ask_repository(repo_id, question):
 
     context = retrieve_context(
-        repo_name,
+        repo_id,
         question
     )
 

@@ -10,7 +10,27 @@ from services.indexing.faiss_store import (
 )
 
 from services.chat.openai_service import generate_answer
+from services.indexing.chunker import embedding_text
+from services.retrieval import BM25Index, rrf_fuse
 
+POOL = 50
+TOP_K = 3
+
+def overview_ids(chunks, max_chars=600):
+    """Indexes of the first root-level README chunks (project overview)."""
+    ids = [
+        i for i, c in enumerate(chunks)
+        if "/" not in c.metadata["path"]
+        and c.metadata["path"].lower().startswith("readme")
+    ]
+    ids.sort(key=lambda i: chunks[i].metadata.get("start_index", 0))
+    picked, size = [], 0
+    for i in ids:
+        if size >= max_chars:
+            break
+        picked.append(i)
+        size += len(chunks[i].page_content)
+    return picked
 
 def retrieve_context(repo_id, question):
 
@@ -24,29 +44,26 @@ def retrieve_context(repo_id, question):
     ) as f:
         chunks = pickle.load(f)
 
-    query_vector = create_query_embedding(
-        question
-    )
+    query_vector = create_query_embedding(question)
 
-    # Retrieve only the most relevant chunks
-    results = search_index(
-        index,
-        query_vector,
-        top_k=3
-    )
+    dense_ids = [
+        int(i) for i in search_index(index, query_vector, top_k=POOL)
+        if 0 <= i < len(chunks)
+    ]
+
+    bm25 = BM25Index([embedding_text(c) for c in chunks])
+    bm25_ids = bm25.search(question, POOL)
+    
+    results = rrf_fuse([dense_ids, bm25_ids], TOP_K)
+    overview = overview_ids(chunks)
+    results = overview + [i for i in results if i not in overview]
 
     context_parts = []
 
     for idx in results:
-
-        if 0 <= idx < len(chunks):
-
-            chunk = chunks[idx]
-            path = chunk.metadata.get("path", "unknown")
-
-            context_parts.append(
-                f"File: {path}\n{chunk.page_content}"
-            )
+        chunk = chunks[idx]
+        path = chunk.metadata.get("path", "unknown")
+        context_parts.append(f"File: {path}\n{chunk.page_content}")
 
     context = "\n\n".join(context_parts)
 

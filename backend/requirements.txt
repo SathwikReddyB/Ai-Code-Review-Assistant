@@ -33,6 +33,7 @@ faiss-cpu
 # Embeddings
 sentence-transformers
 tiktoken
+rank-bm25
 
 # GitHub Integration
 gitpython

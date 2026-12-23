@@ -51,3 +51,19 @@ def rrf_fuse(rankings, top_k, k=60):
 
     fused = sorted(scores, key=lambda i: scores[i], reverse=True)
     return fused[:top_k]
+
+RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+_reranker = None
+
+
+def rerank(question, texts, ids, top_k):
+    """Re-order candidate chunk ids with a cross-encoder; keep the best top_k."""
+    global _reranker
+    if not ids:
+        return []
+    if _reranker is None:
+        from sentence_transformers import CrossEncoder
+        _reranker = CrossEncoder(RERANK_MODEL, max_length=512)
+    scores = _reranker.predict([(question, t) for t in texts])
+    order = sorted(range(len(ids)), key=lambda j: -scores[j])
+    return [ids[j] for j in order[:top_k]]

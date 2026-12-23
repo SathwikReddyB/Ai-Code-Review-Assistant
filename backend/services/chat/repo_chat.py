@@ -11,10 +11,11 @@ from services.indexing.faiss_store import (
 
 from services.chat.openai_service import generate_answer
 from services.indexing.chunker import embedding_text
-from services.retrieval import BM25Index, rrf_fuse
+from services.retrieval import BM25Index, rrf_fuse, rerank 
 
 POOL = 50
 TOP_K = 3
+RERANK_POOL = 20
 
 def overview_ids(chunks, max_chars=600):
     """Indexes of the first root-level README chunks (project overview)."""
@@ -53,8 +54,14 @@ def retrieve_context(repo_id, question):
 
     bm25 = BM25Index([embedding_text(c) for c in chunks])
     bm25_ids = bm25.search(question, POOL)
-    
-    results = rrf_fuse([dense_ids, bm25_ids], TOP_K)
+
+    candidates = rrf_fuse([dense_ids, bm25_ids], RERANK_POOL)
+    results = rerank(
+        question,
+        [embedding_text(chunks[i]) for i in candidates],
+        candidates,
+        TOP_K,
+    )
     overview = overview_ids(chunks)
     results = overview + [i for i in results if i not in overview]
 

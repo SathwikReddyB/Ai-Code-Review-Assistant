@@ -23,6 +23,8 @@ RESULTS_DIR = BACKEND / "eval" / "results"
 MAX_CHUNKS = 1000   # same cap as index_repository (baseline)
 TOP_K = 5
 POOL = 50           # candidates taken from each retriever before fusion
+RERANK_POOL = 20    # fused candidates passed to the cross-encoder
+RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 
 def run(*cmd, cwd=None):
@@ -53,26 +55,32 @@ def overlaps(span, gt):
     return path == gt["file"] and s <= gt["end"] and e >= gt["start"]
 
 
-def retrieve(mode, question, index, bm25):
+def retrieve(mode, question, index, bm25, texts=None, reranker=None):
     """Return chunk ids for a question using the chosen retrieval mode."""
-    pool = POOL if mode == "hybrid" else TOP_K
+    fused_mode = mode in ("hybrid", "hybrid-rerank")
+    pool = POOL if fused_mode else TOP_K
 
     dense_ids = []
-    if mode in ("dense", "hybrid"):
+    if mode == "dense" or fused_mode:
         qv = create_query_embedding(question).astype("float32")
         _, idxs = index.search(qv, pool)
         dense_ids = [int(i) for i in idxs[0] if i >= 0]
 
     bm25_ids = []
-    if mode in ("bm25", "hybrid"):
+    if mode == "bm25" or fused_mode:
         bm25_ids = bm25.search(question, pool)
 
     if mode == "dense":
         return dense_ids[:TOP_K]
     if mode == "bm25":
         return bm25_ids[:TOP_K]
-    return rrf_fuse([dense_ids, bm25_ids], TOP_K)
+    if mode == "hybrid":
+        return rrf_fuse([dense_ids, bm25_ids], TOP_K)
 
+    candidates = rrf_fuse([dense_ids, bm25_ids], RERANK_POOL)
+    scores = reranker.predict([(question, texts[i]) for i in candidates])
+    order = sorted(range(len(candidates)), key=lambda j: -scores[j])
+    return [candidates[j] for j in order[:TOP_K]]
 
 def main(label, mode):
     fetch_flask()
@@ -86,6 +94,10 @@ def main(label, mode):
     texts = [embedding_text(c) for c in chunks]
     index = create_faiss_index(create_embeddings(texts))
     bm25 = BM25Index(texts)
+    reranker = None
+    if mode == "hybrid-rerank":
+        from sentence_transformers import CrossEncoder
+        reranker = CrossEncoder(RERANK_MODEL, max_length=512)
 
     questions = [json.loads(l) for l in open(QUESTIONS) if l.strip()]
     per_q, hits, rr_sum, covered, latency = [], {1: 0, 3: 0, 5: 0}, 0.0, 0, 0.0
@@ -96,7 +108,7 @@ def main(label, mode):
             covered += 1
 
         t0 = time.perf_counter()
-        ids = retrieve(mode, q["question"], index, bm25)
+        ids = retrieve(mode, q["question"], index, bm25, texts, reranker)
         latency += time.perf_counter() - t0
 
         retrieved = [spans[i] for i in ids]
@@ -116,7 +128,9 @@ def main(label, mode):
         "config": {
             "commit": FLASK_SHA, "chunk_size": 500, "chunk_overlap": 50,
             "embedding": "all-MiniLM-L6-v2", "index": "IndexFlatL2",
-            "mode": mode, "pool": POOL if mode == "hybrid" else None,
+            "mode": mode, "pool": POOL if mode.startswith("hybrid") else None,
+            "rerank_pool": RERANK_POOL if mode == "hybrid-rerank" else None,
+            "reranker": RERANK_MODEL if mode == "hybrid-rerank" else None,
             "top_k": TOP_K, "max_chunks": MAX_CHUNKS,
             "chunks_total": len(all_chunks), "chunks_indexed": len(chunks),
         },
@@ -143,6 +157,6 @@ def main(label, mode):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True)
-    ap.add_argument("--mode", choices=["dense", "bm25", "hybrid"], default="dense")
+    ap.add_argument("--mode", choices=["dense", "bm25", "hybrid", "hybrid-rerank"], default="dense")
     args = ap.parse_args()
     main(args.label, args.mode)

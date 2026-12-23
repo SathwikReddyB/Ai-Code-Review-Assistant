@@ -7,6 +7,8 @@ from services.indexing.chunker import embedding_text
 import pickle
 import os
 
+MAX_CHUNKS = int(os.getenv("MAX_INDEX_CHUNKS", "20000"))
+
 
 def index_repository(repo_path, repo_id):
 
@@ -21,13 +23,13 @@ def index_repository(repo_path, repo_id):
         "wb"
     ) as f:
         pickle.dump(
-            chunks[:1000],
+            chunks[:MAX_CHUNKS],
             f
         )
 
     texts = [
         embedding_text(chunk)
-        for chunk in chunks[:1000]
+        for chunk in chunks[:MAX_CHUNKS]
     ]
 
     vectors = create_embeddings(texts)

@@ -25,7 +25,7 @@ openai
 langchain
 langchain-openai
 langchain-community
-langchain-text-splitters
+langchain-text-splitters==1.1.2
 
 # Vector Database
 faiss-cpu
@@ -33,7 +33,7 @@ faiss-cpu
 # Embeddings
 sentence-transformers
 tiktoken
-rank-bm25
+rank-bm25==0.2.2
 
 # GitHub Integration
 gitpython

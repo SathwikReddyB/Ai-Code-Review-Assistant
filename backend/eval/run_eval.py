@@ -9,10 +9,10 @@ BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 
 from services.indexing.file_loader import load_repository_files
-from services.indexing.chunker import chunk_documents
+from services.indexing.chunker import chunk_documents, embedding_text
 from services.indexing.embeddings import create_embeddings, create_query_embedding
 from services.indexing.faiss_store import create_faiss_index
-from services.indexing.chunker import chunk_documents, embedding_text
+from services.retrieval import BM25Index, rrf_fuse
 
 FLASK_URL = "https://github.com/pallets/flask"
 FLASK_SHA = "49943b5a94413a530761350f04e896f76e8d620e"
@@ -22,6 +22,7 @@ RESULTS_DIR = BACKEND / "eval" / "results"
 
 MAX_CHUNKS = 1000   # same cap as index_repository (baseline)
 TOP_K = 5
+POOL = 50           # candidates taken from each retriever before fusion
 
 
 def run(*cmd, cwd=None):
@@ -52,7 +53,28 @@ def overlaps(span, gt):
     return path == gt["file"] and s <= gt["end"] and e >= gt["start"]
 
 
-def main(label):
+def retrieve(mode, question, index, bm25):
+    """Return chunk ids for a question using the chosen retrieval mode."""
+    pool = POOL if mode == "hybrid" else TOP_K
+
+    dense_ids = []
+    if mode in ("dense", "hybrid"):
+        qv = create_query_embedding(question).astype("float32")
+        _, idxs = index.search(qv, pool)
+        dense_ids = [int(i) for i in idxs[0] if i >= 0]
+
+    bm25_ids = []
+    if mode in ("bm25", "hybrid"):
+        bm25_ids = bm25.search(question, pool)
+
+    if mode == "dense":
+        return dense_ids[:TOP_K]
+    if mode == "bm25":
+        return bm25_ids[:TOP_K]
+    return rrf_fuse([dense_ids, bm25_ids], TOP_K)
+
+
+def main(label, mode):
     fetch_flask()
 
     docs = load_repository_files(str(SRC_DIR))
@@ -61,8 +83,9 @@ def main(label):
     chunks = all_chunks[:MAX_CHUNKS]
     spans = [chunk_span(c, contents) for c in chunks]
 
-    vectors = create_embeddings([embedding_text(c) for c in chunks])
-    index = create_faiss_index(vectors)
+    texts = [embedding_text(c) for c in chunks]
+    index = create_faiss_index(create_embeddings(texts))
+    bm25 = BM25Index(texts)
 
     questions = [json.loads(l) for l in open(QUESTIONS) if l.strip()]
     per_q, hits, rr_sum, covered, latency = [], {1: 0, 3: 0, 5: 0}, 0.0, 0, 0.0
@@ -73,11 +96,10 @@ def main(label):
             covered += 1
 
         t0 = time.perf_counter()
-        qv = create_query_embedding(q["question"]).astype("float32")
-        _, idxs = index.search(qv, TOP_K)
+        ids = retrieve(mode, q["question"], index, bm25)
         latency += time.perf_counter() - t0
 
-        retrieved = [spans[i] for i in idxs[0] if i >= 0]
+        retrieved = [spans[i] for i in ids]
         rank = next((r for r, sp in enumerate(retrieved, 1)
                      if any(overlaps(sp, g) for g in gts)), None)
 
@@ -94,6 +116,7 @@ def main(label):
         "config": {
             "commit": FLASK_SHA, "chunk_size": 500, "chunk_overlap": 50,
             "embedding": "all-MiniLM-L6-v2", "index": "IndexFlatL2",
+            "mode": mode, "pool": POOL if mode == "hybrid" else None,
             "top_k": TOP_K, "max_chunks": MAX_CHUNKS,
             "chunks_total": len(all_chunks), "chunks_indexed": len(chunks),
         },
@@ -120,4 +143,6 @@ def main(label):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True)
-    main(ap.parse_args().label)
+    ap.add_argument("--mode", choices=["dense", "bm25", "hybrid"], default="dense")
+    args = ap.parse_args()
+    main(args.label, args.mode)

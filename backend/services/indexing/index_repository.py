@@ -18,19 +18,18 @@ def index_repository(repo_path, repo_id):
 
     chunks = chunk_documents(docs)
 
+    if not chunks:
+        raise ValueError("No indexable files found in repository")
+
+    chunks = chunks[:MAX_CHUNKS]
+
     with open(
         f"vector_store/{repo_id}_chunks.pkl",
         "wb"
     ) as f:
-        pickle.dump(
-            chunks[:MAX_CHUNKS],
-            f
-        )
+        pickle.dump(chunks, f)
 
-    texts = [
-        embedding_text(chunk)
-        for chunk in chunks[:MAX_CHUNKS]
-    ]
+    texts = [embedding_text(chunk) for chunk in chunks]
 
     vectors = create_embeddings(texts)
 

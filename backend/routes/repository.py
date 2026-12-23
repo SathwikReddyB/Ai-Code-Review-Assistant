@@ -172,10 +172,13 @@ def index_repo(
             detail="Repository must be cloned before indexing"
         )
 
-    count = index_repository(
-        repo.upload_path,
-        repo.id
-    )
+    try:
+        count = index_repository(
+            repo.upload_path,
+            repo.id
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
     repo.indexed = True
     repo.status = "INDEXED"

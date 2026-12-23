@@ -11,6 +11,7 @@ from fastapi import HTTPException
 import os
 import git
 import re
+import shutil
 
 from services.indexing.index_repository import index_repository
 
@@ -122,11 +123,18 @@ def clone_repository(
             "path": clone_path
         }
 
-    git.Repo.clone_from(
-        repo.github_url,
-        clone_path,
-        depth=1  # shallow clone for speed
-    )
+    try:
+        git.Repo.clone_from(
+            repo.github_url,
+            clone_path,
+            depth=1  # shallow clone for speed
+        )
+    except git.GitCommandError:
+        shutil.rmtree(clone_path, ignore_errors=True)
+        raise HTTPException(
+            status_code=400,
+            detail="Could not clone repository. Check the URL and that the repository is public."
+        )
 
     repo.upload_path = clone_path
     if not repo.indexed:

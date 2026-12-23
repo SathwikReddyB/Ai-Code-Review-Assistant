@@ -20,7 +20,7 @@ SRC_DIR = BACKEND / "eval" / "flask_src"
 QUESTIONS = BACKEND / "eval" / "questions.jsonl"
 RESULTS_DIR = BACKEND / "eval" / "results"
 
-MAX_CHUNKS = 1000   # same cap as index_repository (baseline)
+MAX_CHUNKS = None   # same cap as index_repository (baseline)
 TOP_K = 5
 POOL = 50           # candidates taken from each retriever before fusion
 RERANK_POOL = 20    # fused candidates passed to the cross-encoder

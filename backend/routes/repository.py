@@ -124,7 +124,8 @@ def clone_repository(
 
     git.Repo.clone_from(
         repo.github_url,
-        clone_path
+        clone_path,
+        depth=1  # shallow clone for speed
     )
 
     repo.upload_path = clone_path

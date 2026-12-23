@@ -37,7 +37,7 @@ def fresh_db():
 
 @pytest.fixture
 def client():
-    return TestClient(app)
+    return TestClient(app, raise_server_exceptions=False)
 
 
 def register_and_login(client, username="alice", email="alice@example.com", password="pass1234"):

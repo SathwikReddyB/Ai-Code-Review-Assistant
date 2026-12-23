@@ -5,6 +5,8 @@ from routes.chat import router as chat_router
 from database import Base, engine
 import models.user
 import models.repository
+import os
+from fastapi.staticfiles import StaticFiles
 
 Base.metadata.create_all(bind=engine)
 
@@ -26,4 +28,13 @@ app.include_router(
     chat_router,
     prefix="/api/chat",
     tags=["Chat"]
+)
+
+app.mount(
+    "/ui",
+    StaticFiles(
+        directory=os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"),
+        html=True,
+    ),
+    name="ui",
 )

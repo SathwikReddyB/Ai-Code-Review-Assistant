@@ -25,6 +25,7 @@ openai
 langchain
 langchain-openai
 langchain-community
+langchain-text-splitters
 
 # Vector Database
 faiss-cpu
